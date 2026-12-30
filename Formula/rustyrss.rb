@@ -21,6 +21,13 @@ class Rustyrss < Formula
     bin.install "rustyrss-server", "rustyrss-tui"
   end
 
+  service do
+    run opt_bin/"rustyrss-server"
+    keep_alive true
+    log_path var/"log/rustyrss-server.log"
+    error_log_path var/"log/rustyrss-server.log"
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/rustyrss-tui --version")
     assert_path_exists bin/"rustyrss-server"
