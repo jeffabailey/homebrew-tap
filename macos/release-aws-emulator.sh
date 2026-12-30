@@ -47,7 +47,8 @@ build_output="$("${here}/build-aws-emulator.sh" "${version}" "${release_date}" "
 macos_sha="$(echo "${build_output}" | tail -1 | cut -d' ' -f1)"
 archive="${work}/aws-emulator-${version}-macos-arm64.tar.gz"
 
-sha_of_url() {
+sha_of_url()
+{
   local sum
   sum="$(curl -fsSL "$1" | shasum -a 256)"
   echo "${sum%% *}"

@@ -34,7 +34,7 @@ commit="$(git -C "${src}" rev-parse HEAD)"
     cargo build --release --locked -p aws-emulator-router
 )
 
-"${src}/target/release/aws-emulator" --version | grep -q "Version: ${version}"
+grep -q "Version: ${version}" <<<"$("${src}/target/release/aws-emulator" --version)"
 
 stage="${work}/aws-emulator-${version}"
 rm -rf "${stage}" && mkdir -p "${stage}"
