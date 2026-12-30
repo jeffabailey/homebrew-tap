@@ -9,6 +9,7 @@
 #   version: for example 1.0.481. Default: the newest LTS version upstream.
 # Needs: gh (signed in), git, curl, plus what build-aws-emulator.sh needs.
 set -euo pipefail
+shopt -s inherit_errexit
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "${here}/.." && pwd)"
@@ -47,7 +48,8 @@ build_output="$("${here}/build-aws-emulator.sh" "${version}" "${release_date}" "
 macos_sha="$(echo "${build_output}" | tail -1 | cut -d' ' -f1)"
 archive="${work}/aws-emulator-${version}-macos-arm64.tar.gz"
 
-sha_of_url() {
+sha_of_url()
+{
   local sum
   sum="$(curl -fsSL "$1" | shasum -a 256)"
   echo "${sum%% *}"
