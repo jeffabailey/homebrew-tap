@@ -9,6 +9,7 @@
 #   version: for example 1.0.481. Default: the newest LTS version upstream.
 # Needs: gh (signed in), git, curl, plus what build-aws-emulator.sh needs.
 set -euo pipefail
+shopt -s inherit_errexit
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "${here}/.." && pwd)"
