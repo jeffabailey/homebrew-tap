@@ -1,19 +1,19 @@
 class Rustyrss < Formula
   desc "Self-hosted RSS server with REST, WebSocket and MCP, plus a terminal reader"
   homepage "https://github.com/jeffabailey/homebrew-tap"
-  url "https://github.com/jeffabailey/homebrew-tap/releases/download/rustyrss-0.3.0/rustyrss-0.3.0-macos-arm64.tar.gz"
-  version "0.3.0"
-  sha256 "a0eee76b016d2fb2594a153f16324160ac0ab0601bc17b6d651782a2c427e501"
+  url "https://github.com/jeffabailey/homebrew-tap/releases/download/rustyrss-0.3.1/rustyrss-0.3.1-macos-arm64.tar.gz"
+  version "0.3.1"
+  sha256 "248d688aad8686569df878a85e7e8cfddf0f8ee03b2ff517cec3ed4452261ef8"
   license "Apache-2.0"
 
   # The source repository is private. This tap publishes the binaries as
-  # releases of its own, built from rustyrss commit c8a5e75.
+  # releases of its own, built from rustyrss commit c10a364.
   depends_on arch: :arm64
 
   on_linux do
     on_arm do
-      url "https://github.com/jeffabailey/homebrew-tap/releases/download/rustyrss-0.3.0/rustyrss-0.3.0-linux-arm64.tar.gz"
-      sha256 "4a65c5e8f789c3c18868e6644a221324abeb1f17124eda6041dfb7257ee499ef"
+      url "https://github.com/jeffabailey/homebrew-tap/releases/download/rustyrss-0.3.1/rustyrss-0.3.1-linux-arm64.tar.gz"
+      sha256 "cfcc65051fb01ca7f78e9e030ff670883e332ecc6365f2055602007fd6fe1325"
     end
   end
 
